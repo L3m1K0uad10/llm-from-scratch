@@ -48,10 +48,11 @@ class Trainer:
     ) -> None:
         """Saves the model, optimizer, and training state to a checkpoint file."""
 
-        Path(filepath).parent.mkdir(parents = True, exist_ok = True)
+        target = Path(filepath)
+        target.parent.mkdir(parents=True, exist_ok=True)
 
         # atomic write via temporary file so a disconnect mid-save never corrupts your checkpoint
-        tmp_path = f"{filepath}.tmp"
+        tmp_path = target.with_name(f"{target.name}.tmp")
 
         checkpoint = {
             "epoch": epoch,
@@ -65,7 +66,7 @@ class Trainer:
         }
 
         torch.save(checkpoint, tmp_path)
-        Path(tmp_path).replace(filepath)
+        tmp_path.replace(target)
 
 
     def load_checkpoint(self, filepath: str) -> tuple[int, int]:
