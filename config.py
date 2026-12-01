@@ -50,12 +50,12 @@ class ModelConfig:
     # the model from just memorizing data.
 
 
-    vocab_size: int = 1000
-    d_model: int = 128
-    num_layers: int = 4
-    num_heads: int = 4
-    max_seq_len: int = 128
-    dropout_p: float = 0.0
+    vocab_size: int = 2048
+    d_model: int = 256
+    num_layers: int = 6
+    num_heads: int = 8
+    max_seq_len: int = 256
+    dropout_p: float = 0.1
 
     # SOME COMPARATIVE ARCHITECTURAL BLUEPRINT
     # model, architecture type, d_model, num_layers, num_heads, max_seq_len, estimated vocab size
@@ -75,13 +75,19 @@ class ModelConfig:
 
 @dataclass
 class TrainConfig:
-    batch_size: int = 8
+    batch_size: int = 32
     epochs: int = 5
     learning_rate: float = 3e-4
     weight_decay: float = 0.1
     max_grad_norm: float = 1.0
     device: str = get_default_device()
-    checkpoint_path: str = "checkpoint.pt"
+
+    # we need to point these to our mounted Google Drive directory
+    drive_dir: str = "/content/drive/MyDrive/llm_project"
+    tokenizer_path: str = f"{drive_dir}/tokenizer.json"
+    dataset_cache_path: str = f"{drive_dir}/encoded_tokens.pt"
+    checkpoint_path: str = f"{drive_dir}/lastest_checkpoint.pt/"
+    save_every_steps: int = 250 # saves mid-epoch in case Colab disconnects
 
     # SOME COMPARATIVE ARCHITECTURAL BLUEPRINT
     # ChatGPT-4: MoE/Gemini 1.5 Pro: 
