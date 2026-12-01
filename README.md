@@ -48,6 +48,22 @@ for architecture details, see `architecture/` folder.
 
 </br>
 
+## Data for Tokenizer and Training
+
+Because we use BPE Tokenizer uses pure python loops (`train()` and `encode()`). It will be better if the data is clean, rich in everyday language, and fast to tokenize, and for that we could go for one of those two:
+- TinyStories (`roneneldan/TinyStories` on Hugging Face)
+- Shakespeare (`tiny_shakespeare`)
+
+### data choice reason
+
+we will use **TinyStories** data as it fits our exact small architecture built (`d_model = 128` to `256`, `4-6` layers), so with this data, our model could learn real syntax, punctuation, and storytelling coherence in 1-2 hours on a T4 GPU, whereas Wikipedia or Web scrapes are too complex for a small scratch model.
+
+### data split
+
+we will use `10,000 - 20,000` stories (~15-30 MB of text) to train our BE tokenizer (`target_vocab_size = 2000` or `4096`), then encode `50,000 - 100,000` stories for model training.
+
+</br>
+
 executing the layers.transformer_block for testing check:
 
 `python3 -m layers.transformer_block`
