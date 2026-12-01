@@ -4,10 +4,10 @@ import torch
 from torch.utils.data import Dataset, DataLoader
 from datasets import load_dataset
 
-from .config import ModelConfig, TrainConfig
-from .models.transformer import Transformer
-from .tokenizer.tokenizer import Tokenizer
-from .training.trainer import Trainer
+from config import ModelConfig, TrainConfig
+from models.transformer import Transformer
+from tokenizer.tokenizer import Tokenizer
+from training.trainer import Trainer
 
 
 

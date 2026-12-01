@@ -1,10 +1,10 @@
 import argparse
 import torch
 
-from .config import TrainConfig, get_default_device
-from .models.generation import generate
-from .models.transformer import Transformer
-from .tokenizer.tokenizer import Tokenizer
+from config import TrainConfig, get_default_device
+from models.generation import generate
+from models.transformer import Transformer
+from tokenizer.tokenizer import Tokenizer
 
 
 
