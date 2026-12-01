@@ -86,7 +86,7 @@ class TrainConfig:
     drive_dir: str = "/content/drive/MyDrive/llm_project"
     tokenizer_path: str = f"{drive_dir}/tokenizer.json"
     dataset_cache_path: str = f"{drive_dir}/encoded_tokens.pt"
-    checkpoint_path: str = f"{drive_dir}/lastest_checkpoint.pt/"
+    checkpoint_path: str = f"{drive_dir}/latest_checkpoint.pt/"
     save_every_steps: int = 250 # saves mid-epoch in case Colab disconnects
 
     # SOME COMPARATIVE ARCHITECTURAL BLUEPRINT
