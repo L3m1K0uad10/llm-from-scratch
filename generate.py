@@ -10,12 +10,15 @@ from tokenizer.tokenizer import Tokenizer
 
 def build_tokenizer_from_checkpoint(checkpoint: dict) -> Tokenizer:
     """Reconstructs a Tokenizer with both vocab and rank-ordered BPE merges."""
-    
     tokenizer = Tokenizer()
-    tokenizer.vocab = {int(k): v for k, v in checkpoint["vocab"].items()}
+    raw_vocab = checkpoint.get("vocab", {})
+    tokenizer.vocab = {int(k): v for k, v in raw_vocab.items()}
+
     raw_merges = checkpoint.get("merges", [])
     tokenizer.merge_ranks = {
-        (pair[0], pair[1]): idx for idx, pair in enumerate(raw_merges)
+        (pair[0], pair[1]): idx
+        for idx, pair in enumerate(raw_merges)
+        if isinstance(pair, (list, tuple)) and len(pair) == 2
     }
     tokenizer._rebuild_lookups()
     return tokenizer
@@ -80,9 +83,7 @@ def main() -> None:
 
     checkpoint = torch.load(args.checkpoint, map_location = device)
     model_cfg = checkpoint["model_config"]
-    vocab = checkpoint["vocab"]
-
-    tokenizer = build_tokenizer_from_checkpoint(vocab)
+    tokenizer = build_tokenizer_from_checkpoint(checkpoint)
 
     model = Transformer(
         vocab_size = model_cfg["vocab_size"],
